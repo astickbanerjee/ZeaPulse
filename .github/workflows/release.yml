@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MinGW-w64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-binutils
+
+      - name: Build ZeaPulse
+        shell: msys2 {0}
+        run: |
+          mkdir -p build
+          windres src/resource.rc -O coff -o build/resource.o
+          gcc -Wall -Wextra -O2 src/network_monitor_gui.c build/resource.o -o build/ZeaPulse.exe -mwindows -liphlpapi -lws2_32 -ldwmapi -lgdi32 -luser32
+          gcc -Wall -Wextra -O2 src/network_monitor_cli.c -o build/ZeaPulse-CLI.exe -liphlpapi -lws2_32
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/ZeaPulse.exe
+            build/ZeaPulse-CLI.exe
+          generate_release_notes: true

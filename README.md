@@ -30,7 +30,7 @@ No installation or runtime libraries are required.
 Clone the repository and follow the [Building from Source](#building-from-source) steps below:
 
 ```sh
-git clone https://github.com/<your-username>/ZeaPulse.git
+git clone https://github.com/astickbanerjee/ZeaPulse.git
 cd ZeaPulse
 build.bat
 ```
