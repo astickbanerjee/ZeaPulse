@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     ZeaPulse Version Manager - View, bump, or set the project version.
 
