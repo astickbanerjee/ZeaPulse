@@ -2,7 +2,7 @@
   <img src="assets/zeapulse.png" alt="ZeaPulse Icon" width="96" height="96" />
   <h1>ZeaPulse</h1>
   <p>A lightweight, native Windows network bandwidth &amp; session monitor written in C using the Win32 API and IP Helper (<code>iphlpapi</code>).</p>
-  <p><strong>Latest Release:</strong> <a href="RELEASES.md">v2.1.0</a> &bull; <a href="RELEASES.md">Release Notes</a></p>
+  <p><strong>Latest Release:</strong> <a href="RELEASES.md">v2.1.1</a> &bull; <a href="RELEASES.md">Release Notes</a></p>
 </div>
 
 ## Features

@@ -35,14 +35,13 @@
 #define ID_THEME_BTN    100
 #define IDI_APP_ICON    101
 #define NUM_CARDS       6
-#define APP_VERSION     "2.1.0"
+#define APP_VERSION     "2.1.1"
 
 #ifndef WM_DPICHANGED
 #define WM_DPICHANGED 0x02E0
 #endif
 
 typedef struct {
-    HWND container;
     HWND title_hwnd;
     HWND value_hwnd;
 } StatCard;
@@ -161,9 +160,6 @@ void apply_dpi_layout(HWND hwnd) {
 
     for (int i = 0; i < NUM_CARDS; i++) {
         int y = ScaleDPI(80 + (i * 95));
-        MoveWindow(cards[i].container, ScaleDPI(18), y, ScaleDPI(364), ScaleDPI(86), TRUE);
-        HRGN hRgn = CreateRoundRectRgn(0, 0, ScaleDPI(365), ScaleDPI(87), ScaleDPI(18), ScaleDPI(18));
-        SetWindowRgn(cards[i].container, hRgn, TRUE);
         MoveWindow(cards[i].title_hwnd, ScaleDPI(38), y + ScaleDPI(16), ScaleDPI(300), ScaleDPI(22), TRUE);
         MoveWindow(cards[i].value_hwnd, ScaleDPI(38), y + ScaleDPI(42), ScaleDPI(300), ScaleDPI(34), TRUE);
         SendMessage(cards[i].title_hwnd, WM_SETFONT, (WPARAM)hFontTitle, TRUE);
@@ -178,8 +174,7 @@ void apply_theme(HWND hwnd) {
     hBackBrush = CreateSolidBrush(GetAppBGColor());
     hCardBrush = CreateSolidBrush(GetAppCardColor());
     SetWindowTextW(hThemeBtn, isDarkMode ? L"\u2600" : L"\u263D");
-    InvalidateRect(hwnd, NULL, TRUE);
-    UpdateWindow(hwnd);
+    RedrawWindow(hwnd, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
 }
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
@@ -201,7 +196,6 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
                 "0.00 B", "00:00:00"
             };
             for (int i = 0; i < NUM_CARDS; i++) {
-                cards[i].container = CreateWindowA("STATIC", "", WS_VISIBLE | WS_CHILD | SS_NOTIFY, 0, 0, 0, 0, hwnd, NULL, NULL, NULL);
                 cards[i].title_hwnd = CreateWindowA("STATIC", titles[i], WS_VISIBLE | WS_CHILD, 0, 0, 0, 0, hwnd, NULL, NULL, NULL);
                 cards[i].value_hwnd = CreateWindowA("STATIC", init_vals[i], WS_VISIBLE | WS_CHILD, 0, 0, 0, 0, hwnd, NULL, NULL, NULL);
             }
@@ -244,7 +238,6 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
             if (hctrl == hThemeBtn) { SetTextColor(hdc, isDarkMode ? COLOR_SUN : COLOR_MOON); return (LRESULT)hBackBrush; }
             if (hctrl == hHeader) return (LRESULT)hBackBrush;
             for(int i=0; i<NUM_CARDS; i++) {
-                if (hctrl == cards[i].container) return (LRESULT)hCardBrush;
                 if (hctrl == cards[i].title_hwnd || hctrl == cards[i].value_hwnd) {
                     if (hctrl == cards[i].title_hwnd) SetTextColor(hdc, GetAppSubTextColor());
                     return (LRESULT)hCardBrush;
@@ -257,6 +250,14 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
             PAINTSTRUCT ps; HDC hdc = BeginPaint(hwnd, &ps);
             RECT rc; GetClientRect(hwnd, &rc);
             FillRect(hdc, &rc, hBackBrush);
+            HPEN hOldPen = (HPEN)SelectObject(hdc, GetStockObject(NULL_PEN));
+            HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, hCardBrush);
+            for (int i = 0; i < NUM_CARDS; i++) {
+                int y = ScaleDPI(80 + (i * 95));
+                RoundRect(hdc, ScaleDPI(18), y, ScaleDPI(18 + 364), y + ScaleDPI(86), ScaleDPI(18), ScaleDPI(18));
+            }
+            SelectObject(hdc, hOldBrush);
+            SelectObject(hdc, hOldPen);
             EndPaint(hwnd, &ps);
             return 0;
         }

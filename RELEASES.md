@@ -5,7 +5,14 @@ Download prebuilt binaries from the [GitHub Releases](../../releases) tab, or us
 
 <!-- RELEASES_START -->
 
-## v2.1.0 `Latest` — 2026-12-14
+## v2.1.1 `Latest` — 2026-12-14
+
+- Bug fix: fixed Light Mode rendering by drawing rounded cards directly in WM_PAINT and redrawing all child controls on theme toggle.
+
+---
+
+
+## v2.1.0 — 2026-12-14
 
 ### What's New
 - **ZeaPulse Branding & Icon**: Added a custom multi-resolution Windows icon (`assets/zeapulse.ico`, `16px`–`256px`) embedded into `ZeaPulse.exe`.
