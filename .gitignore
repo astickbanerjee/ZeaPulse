@@ -1,0 +1,21 @@
+# Build outputs
+build/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.vs/
+*.suo
+*.user
+Thumbs.db
+.DS_Store

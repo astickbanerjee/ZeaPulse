@@ -1,0 +1,38 @@
+#include <winver.h>
+
+#define IDI_APP_ICON 101
+#define VER_FILEVERSION             2,1,0,0
+#define VER_FILEVERSION_STR         "2.1.0.0\0"
+#define VER_PRODUCTVERSION          2,1,0,0
+#define VER_PRODUCTVERSION_STR      "2.1.0\0"
+
+IDI_APP_ICON ICON "../assets/zeapulse.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     VER_FILEVERSION
+PRODUCTVERSION  VER_PRODUCTVERSION
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS__WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "ZeaPulse\0"
+            VALUE "FileDescription",  "ZeaPulse - Native Windows Network Bandwidth Monitor\0"
+            VALUE "FileVersion",      VER_FILEVERSION_STR
+            VALUE "InternalName",     "ZeaPulse\0"
+            VALUE "LegalCopyright",   "MIT License\0"
+            VALUE "OriginalFilename", "ZeaPulse.exe\0"
+            VALUE "ProductName",      "ZeaPulse\0"
+            VALUE "ProductVersion",   VER_PRODUCTVERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

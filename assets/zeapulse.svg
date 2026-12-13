@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B0F19"/>
+    </linearGradient>
+    <linearGradient id="dl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="ul" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#bg)" stroke="#334155" stroke-width="4"/>
+  <!-- Download arrow (left, pointing down) -->
+  <path d="M 82 64 L 82 156 M 56 128 L 82 162 L 108 128" fill="none" stroke="url(#dl)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upload arrow (right, pointing up) -->
+  <path d="M 174 192 L 174 100 M 148 128 L 174 94 L 200 128" fill="none" stroke="url(#ul)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
